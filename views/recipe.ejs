@@ -10,39 +10,26 @@
 </p>
 <h2><%= meal.name %></h2>
 <p><%= meal.area %> | <%= meal.category %></p>
-<p>
-  <a href="#ingredients">Jump to ingredients</a> |
-  <a href="#directions">Jump to directions</a> |
-  <a href="#save-heading"><%= saved ? "Saved recipe info" : "Save recipe" %></a>
-</p>
+<% if (saved) { %>
+  <p><a class="button secondary save-action" href="/saved">
+    <svg width="20" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+    </svg>
+    <span>Saved</span>
+  </a></p>
+<% } else { %>
+  <form action="/saved/<%= meal.mealId %>" method="post">
+    <button class="secondary save-action" type="submit">
+      <svg width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+      </svg>
+      <span>Save recipe</span>
+    </button>
+  </form>
+<% } %>
 <% if (meal.image) { %>
   <img class="recipe-image" src="<%= meal.image %>" alt="<%= meal.name %>">
 <% } %>
-
-<section class="panel" aria-labelledby="save-heading">
-  <% if (saved) { %>
-    <h3 id="save-heading">Saved to our list</h3>
-    <% if (meal.pickedBy) { %>
-      <p>Picked by: <%= meal.pickedBy %></p>
-      <p class="directions">Note: <%= meal.note || "No note added." %></p>
-    <% } %>
-    <a class="button" href="/saved">Go to saved recipes</a>
-  <% } else { %>
-    <h3 id="save-heading">Want to try this?</h3>
-    <p>Save it to our shared recipe list. You can read it again later.</p>
-    <form action="/saved/<%= meal.mealId %>" method="post">
-      <label for="pickedBy">Who wants to try it?</label>
-      <select id="pickedBy" name="pickedBy" required>
-        <option value="Both">Both</option>
-        <option value="Daniel">Daniel</option>
-        <option value="Ethan">Ethan</option>
-      </select>
-      <label for="note">Note (optional, up to 300 characters)</label>
-      <textarea id="note" name="note" rows="2" maxlength="300" placeholder="Maybe make this after finals?"></textarea>
-      <button type="submit">Save recipe</button>
-    </form>
-  <% } %>
-</section>
 
 <h3 id="ingredients">Ingredients</h3>
 <ul>
@@ -51,7 +38,11 @@
   <% }); %>
 </ul>
 <h3 id="directions">Directions</h3>
-<p class="directions"><%= meal.instructions %></p>
+<ol class="directions">
+  <% (meal.instructions || "").split(/\r\n|\r|\n/).map(step => step.trim()).filter(Boolean).forEach(step => { %>
+    <li><%= step %></li>
+  <% }); %>
+</ol>
 <form action="/random" method="get">
   <button class="secondary" type="submit">Find another random recipe</button>
 </form>

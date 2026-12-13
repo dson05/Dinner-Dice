@@ -8,8 +8,6 @@ const recipeSchema = new mongoose.Schema({
   area: String,
   ingredients: [String],
   instructions: String,
-  pickedBy: { type: String, enum: ["Daniel", "Ethan", "Both"], required: true },
-  note: { type: String, trim: true, maxlength: 300 },
   createdAt: { type: Date, default: Date.now }
 });
 

@@ -2,7 +2,7 @@
   "name": "dinner-dice",
   "version": "1.0.0",
   "private": true,
-  "description": "A simple recipe finder and shared recipe list.",
+  "description": "A simple recipe search and save app.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

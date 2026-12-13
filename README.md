@@ -1,6 +1,6 @@
 Submitted by: TO ADD — submitter name (directory ID)  
 Group Members: Daniel Son (DIRECTORY_ID), Ethan Jeong (DIRECTORY_ID)  
-App Description: Dinner Dice helps us decide what to eat by finding random recipes or searching by name. We can save recipes with who picked them and a short note.  
+App Description: Dinner Dice finds recipes by name or at random and saves them for later.  
 YouTube Video Link: TO ADD — paste the YouTube demo link here  
 APIs: [TheMealDB](https://www.themealdb.com/api.php)  
 Contact Email: TO ADD — contact email  
@@ -25,10 +25,10 @@ Replace the example values with your own. URL-encode special characters in the p
 
 - Click **Find a random recipe**, or search by a recipe name such as "pasta".
 - Open a recipe to see its ingredients and directions.
-- Pick Daniel, Ethan, or Both, add an optional note, and save it.
+- Click **Save recipe** to save a recipe.
 - Open **Saved recipes**, then click **View recipe** to read one again. To delete one, expand **Remove from list** and confirm removal.
 
-This is a shared list, so everyone using the app sees the same saved recipes. A recipe can only be saved once. Saved ingredients, directions, and notes are stored in MongoDB, so saved recipe pages do not need to call TheMealDB again.
+A recipe can only be saved once. Saved ingredients and directions are stored in MongoDB, so saved recipe pages do not need to call TheMealDB again.
 
 TheMealDB's educational key `1` is included in the API URL; no separate recipe API key is needed. If your class has already used this API, get the instructor's approval before submitting, as the assignment requires.
 
@@ -45,6 +45,6 @@ References: [Render Express deployment](https://render.com/docs/deploy-node-expr
 ## Before submitting
 
 - Fill in the directory IDs, submitter, contact email, video link, and deployed app link above.
-- Record a demo showing a random recipe, search, save with a note, the saved list, and removal.
+- Record a demo showing a random recipe, search, saving, the saved list, and removal.
 - Zip the project with `README.md`, `package.json`, `package-lock.json`, `.env.example`, and all source folders. Leave out `.env` and `node_modules`.
 - Have one group member submit the zip, then download the submission and check its contents.
