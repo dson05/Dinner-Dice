@@ -31,11 +31,7 @@
   </section>
   <section class="recipe-directions" aria-labelledby="directions">
     <h3 id="directions">Directions</h3>
-    <ol class="directions">
-      <% (meal.instructions || "").split(/\r\n|\r|\n/).map(step => step.trim()).filter(Boolean).forEach(step => { %>
-        <li><%= step %></li>
-      <% }); %>
-    </ol>
+    <div class="directions"><%= meal.instructions || "" %></div>
   </section>
 </div>
 </div>

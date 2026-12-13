@@ -128,13 +128,22 @@ summary { cursor: pointer; text-decoration: underline; }
 .recipe-meta { margin: 0 0 24px; color: #6b625b; }
 .recipe-content { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); gap: 40px; margin-top: 28px; }
 .recipe-content section { min-width: 0; }
-.recipe-content h3 { margin: 0 0 16px; font-size: 22px; }
+.recipe-content h3 { margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid #eee5db; font-size: 22px; }
+.recipe-directions h3 { border-bottom-color: #e6d596; }
 .recipe-ingredients { align-self: start; padding: 20px; border: 1px solid #d8c8b8; background: white; }
 .ingredient-list { padding: 0; margin: 0; list-style: none; }
-.ingredient-list li { padding: 10px 0; border-bottom: 1px solid #eee5db; line-height: 1.5; overflow-wrap: anywhere; }
+.ingredient-list li { padding: 4px 0; border-bottom: 1px solid #eee5db; line-height: 1.4; overflow-wrap: anywhere; }
 .ingredient-list li:first-child { padding-top: 0; }
 .ingredient-list li:last-child { border-bottom: none; padding-bottom: 0; }
 .recipe-directions .directions { margin: 0; }
+.recipe-directions {
+  align-self: start;
+  padding: 20px;
+  background-color: #fff3c4;
+  border: 1px solid #e6d596;
+  border-radius: 3px;
+  box-shadow: 2px 4px 10px #6b512014;
+}
 @media (max-width: 760px) {
   .recipe-content { grid-template-columns: 1fr; gap: 28px; }
   .recipe-overview { gap: 24px; }
@@ -144,9 +153,7 @@ summary { cursor: pointer; text-decoration: underline; }
   .recipe-overview { flex-direction: column; align-items: flex-start; gap: 20px; }
   .recipe-image { width: 100%; max-width: 320px; }
 }
-.directions { padding-left: 24px; line-height: 1.65; overflow-wrap: anywhere; }
-.directions li { padding-left: 6px; margin-bottom: 16px; }
-.directions li::marker { color: #884122; font-weight: 700; }
+.directions { white-space: pre-wrap; line-height: 1.65; overflow-wrap: anywhere; }
 .storage-note { color: #6b625b; font-size: 14px; }
 .saved-heading { position: relative; display: flex; align-items: center; gap: 10px; }
 .storage-info { position: relative; }
