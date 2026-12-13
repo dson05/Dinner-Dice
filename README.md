@@ -1,10 +1,16 @@
 Submitted by: TO ADD — submitter name (directory ID)  
-Group Members: Daniel Son (DIRECTORY_ID), Ethan Jeong (DIRECTORY_ID)  
+Group Members: Daniel Son (djson721), Ethan Jeong (ejeong1)\
 App Description: Dinner Dice finds recipes by name or at random and saves them for later.  
 YouTube Video Link: TO ADD — paste the YouTube demo link here  
 APIs: [TheMealDB](https://www.themealdb.com/api.php)  
-Contact Email: TO ADD — contact email  
+Contact Email: Daniel Son ([djson721@terpmail.umd.edu](mailto:djson721@terpmail.umd.edu)), Ethan Jeong ([ejeong1@terpmail.umd.edu](mailto:ejeong1@terpmail.umd.edu))\
 Deployed App Link: TO ADD — paste the live app link here
+
+## Submission status
+
+The coding requirements were verified against `Final Exam Project.pdf` on December 13, 2026. See [REQUIREMENTS.md](REQUIREMENTS.md) for the requirement-by-requirement review and test results.
+
+**Finish the required fields above before submitting. The assignment says projects without a YouTube demo will not be graded.** The live deployment, new database user, and class API/originality conditions also need confirmation. The deadline is **Tuesday, December 15, 2026, at 11:55 PM**, with no late deadline.
 
 ## Running locally
 
@@ -49,6 +55,29 @@ References: [Render Express deployment](https://render.com/docs/deploy-node-expr
 ## Before submitting
 
 - Fill in the directory IDs, submitter, contact email, video link, and deployed app link above.
-- Record a demo showing a random recipe, search, saving, the saved list, and removal.
-- Zip the project with `README.md`, `package.json`, `package-lock.json`, `.env.example`, and all source folders. Leave out `.env` and `node_modules`.
-- Have one group member submit the zip, then download the submission and check its contents.
+- Confirm that the app is not an extension of a class project, that MongoDB uses a new project database user, and that TheMealDB was not used in class or has instructor approval.
+- Record a YouTube demo showing a random recipe, search, recipe details, saving, reopening a saved recipe after refreshing the saved list, and removal. Narration is optional. Make sure the grader can open the video link.
+- Test the deployed app's search and save/retrieve flow, and make sure the grader can open its link.
+- Rebuild the zip after updating the README. Run the following from the project root to create a fresh archive containing the current source, logo, tests, and documentation. This leaves `.env` and `node_modules` out of the submission:
+
+  ```sh
+  python3 - <<'PY'
+  from pathlib import Path
+  from zipfile import ZipFile, ZIP_DEFLATED
+
+  entries = [
+      'README.md', 'REQUIREMENTS.md', 'package.json', 'package-lock.json',
+      '.env.example', '.gitignore', 'server.js', 'mealApi.js', 'render.yaml',
+      'models', 'routes', 'views', 'public', 'test',
+  ]
+  with ZipFile('Dinner-Dice.zip', 'w', ZIP_DEFLATED) as archive:
+      for entry in entries:
+          path = Path(entry)
+          files = sorted(path.rglob('*')) if path.is_dir() else [path]
+          for file in files:
+              if file.is_file() and file.name != '.DS_Store':
+                  archive.write(file, file.as_posix())
+  PY
+  ```
+
+- Have one group member upload `Dinner-Dice.zip` to the **Final Exam Project** submit server entry, then download the submission and check its contents. The assignment specifies a 12-point penalty for missing files and grades only the last submission.
