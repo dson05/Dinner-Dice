@@ -1,0 +1,58 @@
+<%- include("partials/header", { title: meal.name }) %>
+<p>
+  <% if (meal._id) { %>
+    <a href="/saved">&larr; Back to saved recipes</a>
+  <% } else if (query) { %>
+    <a href="/?q=<%= encodeURIComponent(query) %>#results-heading">&larr; Back to search results</a>
+  <% } else { %>
+    <a href="/">&larr; Back to recipe search</a>
+  <% } %>
+</p>
+<h2><%= meal.name %></h2>
+<p><%= meal.area %> | <%= meal.category %></p>
+<p>
+  <a href="#ingredients">Jump to ingredients</a> |
+  <a href="#directions">Jump to directions</a> |
+  <a href="#save-heading"><%= saved ? "Saved recipe info" : "Save recipe" %></a>
+</p>
+<% if (meal.image) { %>
+  <img class="recipe-image" src="<%= meal.image %>" alt="<%= meal.name %>">
+<% } %>
+
+<section class="panel" aria-labelledby="save-heading">
+  <% if (saved) { %>
+    <h3 id="save-heading">Saved to our list</h3>
+    <% if (meal.pickedBy) { %>
+      <p>Picked by: <%= meal.pickedBy %></p>
+      <p class="directions">Note: <%= meal.note || "No note added." %></p>
+    <% } %>
+    <a class="button" href="/saved">Go to saved recipes</a>
+  <% } else { %>
+    <h3 id="save-heading">Want to try this?</h3>
+    <p>Save it to our shared recipe list. You can read it again later.</p>
+    <form action="/saved/<%= meal.mealId %>" method="post">
+      <label for="pickedBy">Who wants to try it?</label>
+      <select id="pickedBy" name="pickedBy" required>
+        <option value="Both">Both</option>
+        <option value="Daniel">Daniel</option>
+        <option value="Ethan">Ethan</option>
+      </select>
+      <label for="note">Note (optional, up to 300 characters)</label>
+      <textarea id="note" name="note" rows="2" maxlength="300" placeholder="Maybe make this after finals?"></textarea>
+      <button type="submit">Save recipe</button>
+    </form>
+  <% } %>
+</section>
+
+<h3 id="ingredients">Ingredients</h3>
+<ul>
+  <% meal.ingredients.forEach(ingredient => { %>
+    <li><%= ingredient %></li>
+  <% }); %>
+</ul>
+<h3 id="directions">Directions</h3>
+<p class="directions"><%= meal.instructions %></p>
+<form action="/random" method="get">
+  <button class="secondary" type="submit">Find another random recipe</button>
+</form>
+<%- include("partials/footer") %>

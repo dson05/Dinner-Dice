@@ -1,0 +1,37 @@
+<%- include("partials/header", { title: "Find a recipe" }) %>
+<h2>Find something to cook</h2>
+
+<section class="panel" aria-labelledby="search-heading">
+  <h3 id="search-heading">Have something in mind?</h3>
+  <form action="/#results-heading" method="get">
+    <label for="query">Search by recipe name</label>
+    <input id="query" name="q" type="search" placeholder="e.g. chicken, pasta, pancakes" value="<%= query %>" maxlength="80" required>
+    <button type="submit">Search recipes</button>
+    <a class="button secondary" href="/random">Find a random recipe</a>
+  </form>
+</section>
+
+<% if (query) { %>
+  <section aria-labelledby="results-heading">
+    <h2 id="results-heading">Results for "<%= query %>"</h2>
+    <p><%= meals.length %> <%= meals.length === 1 ? "recipe" : "recipes" %> found. <a href="/">Clear search</a></p>
+    <% if (!meals.length) { %>
+      <p>No matches. Try a shorter name, like "pasta", or use the random recipe button above.</p>
+    <% } else { %>
+      <p>Open a recipe to see the directions and save it.</p>
+    <% } %>
+    <% meals.forEach(meal => { %>
+      <article class="recipe-preview">
+        <% if (meal.image) { %>
+          <img class="thumbnail" src="<%= meal.image %>" alt="" loading="lazy">
+        <% } %>
+        <div class="preview-info">
+          <h3><%= meal.name %></h3>
+          <p><%= meal.area %> | <%= meal.category %></p>
+          <a class="button" href="/recipes/<%= meal.mealId %>?q=<%= encodeURIComponent(query) %>" aria-label="View recipe for <%= meal.name %>">View recipe</a>
+        </div>
+      </article>
+    <% }); %>
+  </section>
+<% } %>
+<%- include("partials/footer") %>

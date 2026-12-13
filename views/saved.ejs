@@ -1,0 +1,37 @@
+<%- include("partials/header", { title: "Saved recipes" }) %>
+<h2>Saved recipes</h2>
+<% if (message) { %>
+  <p class="message" role="status"><%= message %></p>
+<% } %>
+<% if (!recipes.length) { %>
+  <section class="panel">
+    <h3>No saved recipes yet</h3>
+    <p>Search for a recipe or get a random one. Open it and click "Save recipe" to add it here.</p>
+    <a class="button" href="/">Find a recipe</a>
+  </section>
+<% } else { %>
+  <p><%= recipes.length %> saved <%= recipes.length === 1 ? "recipe" : "recipes" %>. Open one to see its ingredients and directions.</p>
+  <p><a href="/">Find more recipes</a></p>
+<% } %>
+<% recipes.forEach(recipe => { %>
+  <article class="recipe-preview">
+    <% if (recipe.image) { %>
+      <img class="thumbnail" src="<%= recipe.image %>" alt="" loading="lazy">
+    <% } %>
+    <div class="preview-info">
+      <h3><%= recipe.name %></h3>
+      <p><%= recipe.area %> | <%= recipe.category %></p>
+      <p>Picked by: <%= recipe.pickedBy %></p>
+      <p class="directions">Note: <%= recipe.note || "No note added." %></p>
+      <a class="button" href="/saved/<%= recipe._id %>" aria-label="View saved recipe for <%= recipe.name %>">View recipe</a>
+      <details class="remove-options">
+        <summary>Remove from list</summary>
+        <p>This removes the recipe and its note from our shared list.</p>
+        <form action="/saved/<%= recipe._id %>/delete" method="post">
+          <button class="secondary" type="submit" aria-label="Remove <%= recipe.name %>">Yes, remove recipe</button>
+        </form>
+      </details>
+    </div>
+  </article>
+<% }); %>
+<%- include("partials/footer") %>

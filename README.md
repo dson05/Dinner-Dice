@@ -1,0 +1,50 @@
+Submitted by: TO ADD — submitter name (directory ID)  
+Group Members: Daniel Son (DIRECTORY_ID), Ethan Jeong (DIRECTORY_ID)  
+App Description: Dinner Dice helps us decide what to eat by finding random recipes or searching by name. We can save recipes with who picked them and a short note.  
+YouTube Video Link: TO ADD — paste the YouTube demo link here  
+APIs: [TheMealDB](https://www.themealdb.com/api.php)  
+Contact Email: TO ADD — contact email  
+Deployed App Link: TO ADD — paste the live app link here
+
+## Running locally
+
+1. Install Node.js 20.17 or newer and run `npm install` in this folder.
+2. Copy `.env.example` to `.env`.
+3. Set `MONGODB_URI` in `.env` to your MongoDB connection string. The example works if MongoDB is installed and running locally.
+4. Run `npm start` and open [http://localhost:3000](http://localhost:3000).
+
+For MongoDB Atlas, create a **new database user for this project**, as required by the assignment. Give that user read/write access to the `dinner_dice` database, allow your app's IP in Atlas Network Access, and use a connection string like this:
+
+```text
+mongodb+srv://USERNAME:PASSWORD@YOUR-CLUSTER.mongodb.net/dinner_dice
+```
+
+Replace the example values with your own. URL-encode special characters in the password. Keep `.env` private and out of your GitHub repository and submission zip.
+
+## How to use it
+
+- Click **Find a random recipe**, or search by a recipe name such as "pasta".
+- Open a recipe to see its ingredients and directions.
+- Pick Daniel, Ethan, or Both, add an optional note, and save it.
+- Open **Saved recipes**, then click **View recipe** to read one again. To delete one, expand **Remove from list** and confirm removal.
+
+This is a shared list, so everyone using the app sees the same saved recipes. A recipe can only be saved once. Saved ingredients, directions, and notes are stored in MongoDB, so saved recipe pages do not need to call TheMealDB again.
+
+TheMealDB's educational key `1` is included in the API URL; no separate recipe API key is needed. If your class has already used this API, get the instructor's approval before submitting, as the assignment requires.
+
+## Deploying on Render
+
+1. Push the project to a GitHub repository without `.env` or `node_modules`.
+2. In Render, create a new Web Service connected to that repository.
+3. Use `npm ci` as the build command and `npm start` as the start command. Choose Node 22 or newer. A `render.yaml` is also included for a Blueprint deployment.
+4. Add `MONGODB_URI` as an environment variable using your Atlas connection string, and allow the deployment's outbound IP addresses in Atlas Network Access.
+5. Deploy, test saving and opening a recipe on the live app, and add the live URL above.
+
+References: [Render Express deployment](https://render.com/docs/deploy-node-express-app), [Mongoose](https://mongoosejs.com/docs/).
+
+## Before submitting
+
+- Fill in the directory IDs, submitter, contact email, video link, and deployed app link above.
+- Record a demo showing a random recipe, search, save with a note, the saved list, and removal.
+- Zip the project with `README.md`, `package.json`, `package-lock.json`, `.env.example`, and all source folders. Leave out `.env` and `node_modules`.
+- Have one group member submit the zip, then download the submission and check its contents.

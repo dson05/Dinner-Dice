@@ -1,0 +1,74 @@
+body {
+  background-color: #fffaf0;
+  color: #302b27;
+  font-family: "Nunito", Arial, sans-serif;
+  font-size: 16px;
+  max-width: 760px;
+  margin: 25px auto;
+  padding: 0 20px;
+}
+
+header, footer {
+  border-bottom: 1px solid #d8c8b8;
+  padding-bottom: 15px;
+}
+
+h1 {
+  color: #884122;
+  font-size: 36px;
+  margin-bottom: 0;
+}
+
+a { color: #884122; }
+h1 a { text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-logo { display: block; width: 52px; height: 52px; object-fit: contain; flex-shrink: 0; }
+header { padding-bottom: 0; }
+nav { display: flex; gap: 24px; margin-top: 16px; }
+nav a {
+  display: block;
+  padding: 10px 0 12px;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: #6b625b;
+  text-decoration: none;
+}
+nav a:hover { color: #884122; border-bottom-color: #d8c8b8; }
+nav a[aria-current="page"] {
+  border-bottom-color: #884122;
+  color: #884122;
+  font-weight: 700;
+}
+nav a:focus-visible { outline: 2px solid #884122; outline-offset: 4px; }
+main { margin: 25px 0; }
+label { display: block; margin-top: 12px; }
+
+input, select, textarea, button {
+  font-family: inherit;
+  font-size: 16px;
+  padding: 8px;
+  margin: 6px 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+textarea { display: block; width: 100%; }
+input[type="search"] { width: 320px; }
+button, .button { background-color: #884122; color: white; border: 1px solid #884122; cursor: pointer; }
+.button { display: inline-block; padding: 8px 12px; text-decoration: none; }
+button:hover, .button:hover { background-color: #623019; }
+.secondary { background-color: white; color: #884122; }
+.secondary:hover { background-color: #f3e6d5; }
+.panel { border: 1px solid #d8c8b8; background-color: white; padding: 16px; margin: 20px 0; }
+.panel h3, .preview-info h3 { margin-top: 0; }
+article { border-bottom: 1px solid #d8c8b8; padding: 10px 0; }
+.recipe-preview { overflow: auto; padding: 20px 0; }
+.thumbnail { width: 90px; height: 90px; object-fit: cover; float: left; margin-right: 16px; }
+.preview-info { overflow: hidden; }
+.preview-info p { margin: 8px 0 12px; }
+.remove-options { margin-top: 16px; }
+summary { cursor: pointer; text-decoration: underline; }
+.recipe-image { width: 280px; max-width: 100%; height: auto; }
+.directions { white-space: pre-line; overflow-wrap: anywhere; }
+.message { background-color: #e9efdf; padding: 10px; }
+footer { border-bottom: none; font-size: 14px; }

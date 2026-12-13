@@ -1,0 +1,20 @@
+{
+  "name": "dinner-dice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple recipe finder and shared recipe list.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.17.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mongoose": "^9.13.4"
+  }
+}
