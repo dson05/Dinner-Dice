@@ -4,13 +4,13 @@ App Description: Dinner Dice finds recipes by name or at random and saves them f
 YouTube Video Link: TO ADD — paste the YouTube demo link here  
 APIs: [TheMealDB](https://www.themealdb.com/api.php)  
 Contact Email: Daniel Son ([djson721@terpmail.umd.edu](mailto:djson721@terpmail.umd.edu)), Ethan Jeong ([ejeong1@terpmail.umd.edu](mailto:ejeong1@terpmail.umd.edu))\
-Deployed App Link: TO ADD — paste the live app link here
+Deployed App Link: [Dinner Dice](https://dinner-dice-zedz.onrender.com)
 
 ## Submission status
 
 The coding requirements were verified against `Final Exam Project.pdf` on December 13, 2026. See [REQUIREMENTS.md](REQUIREMENTS.md) for the requirement-by-requirement review and test results.
 
-**Finish the required fields above before submitting. The assignment says projects without a YouTube demo will not be graded.** The live deployment, new database user, and class API/originality conditions also need confirmation. The deadline is **Tuesday, December 15, 2026, at 11:55 PM**, with no late deadline.
+**Finish the required fields above before submitting. The assignment says projects without a YouTube demo will not be graded.** The deployed app needs a final search/save test; the new database user and class API/originality conditions also need confirmation. The deadline is **Tuesday, December 15, 2026, at 11:55 PM**, with no late deadline.
 
 ## Running locally
 
