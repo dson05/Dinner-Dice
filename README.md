@@ -1,6 +1,6 @@
-Submitted by: TO ADD — submitter name (directory ID)\
+Submitted by: Daniel Son (djson721)
 Group Members: Daniel Son (djson721), Ethan Jeong (ejeong1)\
-App Description: Finds and save recipes.\
+App Description: Find and save recipes.\
 YouTube Video Link: TO ADD — paste the YouTube demo link here\
 APIs: [TheMealDB](https://www.themealdb.com/api.php)\
 Contact Email: Daniel Son ([djson721@terpmail.umd.edu](mailto:djson721@terpmail.umd.edu)), Ethan Jeong ([ejeong1@terpmail.umd.edu](mailto:ejeong1@terpmail.umd.edu))\
