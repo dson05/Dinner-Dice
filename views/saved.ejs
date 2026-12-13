@@ -1,5 +1,11 @@
 <%- include("partials/header", { title: "Saved recipes" }) %>
-<h2>Saved recipes</h2>
+<div class="saved-heading">
+  <h2>Saved recipes</h2>
+  <div class="storage-info">
+    <button class="info-icon" type="button" aria-label="About saved recipe storage" aria-describedby="storage-note">i</button>
+    <p class="storage-note" id="storage-note" role="tooltip">This list belongs to this browser. Recipes are stored on the server; clearing cookies starts a new list.</p>
+  </div>
+</div>
 <% if (message) { %>
   <p class="message" role="status"><%= message %></p>
 <% } %>
@@ -9,26 +15,19 @@
     <p>Search for a recipe or get a random one. Open it and click "Save recipe" to add it here.</p>
     <a class="button" href="/">Find a recipe</a>
   </section>
-<% } else { %>
-  <p><%= recipes.length %> saved <%= recipes.length === 1 ? "recipe" : "recipes" %>. Open one to see its ingredients and directions.</p>
-  <p><a href="/">Find more recipes</a></p>
 <% } %>
 <% recipes.forEach(recipe => { %>
-  <article class="recipe-preview">
+  <article class="recipe-preview search-result">
     <% if (recipe.image) { %>
       <img class="thumbnail" src="<%= recipe.image %>" alt="" loading="lazy">
     <% } %>
     <div class="preview-info">
       <h3><%= recipe.name %></h3>
-      <p><%= recipe.area %> | <%= recipe.category %></p>
-      <a class="button" href="/saved/<%= recipe._id %>" aria-label="View saved recipe for <%= recipe.name %>">View recipe</a>
-      <details class="remove-options">
-        <summary>Remove from list</summary>
-        <p>This removes the recipe from saved recipes.</p>
-        <form action="/saved/<%= recipe._id %>/delete" method="post">
-          <button class="secondary" type="submit" aria-label="Remove <%= recipe.name %>">Yes, remove recipe</button>
-        </form>
-      </details>
+      <p><%= [recipe.area, recipe.category].filter(Boolean).join(' · ') %></p>
+      <div class="result-actions">
+        <a class="button" href="/saved/<%= recipe._id %>" aria-label="View saved recipe for <%= recipe.name %>">View recipe</a>
+        <%- include("partials/save-button", { meal: recipe, saved: true, savedId: recipe._id, query: "" }) %>
+      </div>
     </div>
   </article>
 <% }); %>

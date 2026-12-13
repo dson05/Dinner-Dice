@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
+const { randomUUID } = require("node:crypto");
 const recipeRoutes = require("./routes/recipes");
 
 const app = express();
@@ -10,6 +11,16 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: false, limit: "10kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 app.use((req, res, next) => {
+  const cookie = (req.headers.cookie || "").split(";").map(value => value.trim())
+    .find(value => value.startsWith("dinner_dice_device="));
+  const deviceId = cookie ? cookie.slice("dinner_dice_device=".length) : "";
+  req.deviceId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(deviceId)
+    ? deviceId : randomUUID();
+  res.cookie("dinner_dice_device", req.deviceId, {
+    httpOnly: true, sameSite: "lax", secure: req.secure,
+    maxAge: 365 * 24 * 60 * 60 * 1000, path: "/"
+  });
+  res.set("Cache-Control", "private, no-store");
   res.locals.currentPage = req.path.startsWith("/saved") ? "saved" : "find";
   next();
 });
@@ -46,6 +57,7 @@ async function start() {
       serverSelectionTimeoutMS: 10000,
       connectTimeoutMS: 5000
     });
+    await require("./models/Recipe").init();
     clearTimeout(connectionTimer);
     const port = process.env.PORT || 3000;
     app.listen(port, () => console.log(`Dinner Dice is running on port ${port}`));

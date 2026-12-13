@@ -8,7 +8,7 @@ Deployed App Link: TO ADD — paste the live app link here
 
 ## Running locally
 
-1. Install Node.js 20.17 or newer and run `npm install` in this folder.
+1. Install Node.js 20.19 or newer (Node 22 recommended) and run `npm install` in this folder.
 2. Copy `.env.example` to `.env`.
 3. Set `MONGODB_URI` in `.env` to your MongoDB connection string. The example works if MongoDB is installed and running locally.
 4. Run `npm start` and open [http://localhost:3000](http://localhost:3000).
@@ -26,9 +26,13 @@ Replace the example values with your own. URL-encode special characters in the p
 - Click **Find a random recipe**, or search by a recipe name such as "pasta".
 - Open a recipe to see its ingredients and directions.
 - Click **Save recipe** to save a recipe.
-- Open **Saved recipes**, then click **View recipe** to read one again. To delete one, expand **Remove from list** and confirm removal.
+- Open **Saved recipes**, then click **View recipe** to read one again. Click the **Saved** bookmark button to unsave it.
 
-A recipe can only be saved once. Saved ingredients and directions are stored in MongoDB, so saved recipe pages do not need to call TheMealDB again.
+Each browser has its own saved list, identified by a random, anonymous HTTP-only cookie. There are no accounts, names, or sign-in. Recipes are stored and retrieved through Mongoose in MongoDB's `device_recipes` collection, scoped to that cookie. A recipe can only be saved once per browser list. Saving from search keeps the search results open and shows a Saved button. Saved recipe pages read ingredients and directions from MongoDB without calling TheMealDB again.
+
+This is browser-specific storage on the server, not local-only storage. Clearing cookies or using another browser starts a separate list. The cookie lasts one year and renews when the app is used. Legacy shared recipes stay in the old collection and are not displayed in these lists.
+
+The project uses Node/Express, `express.Router()`, Mongoose/MongoDB storage and retrieval, a search form, a CSS file with Google Fonts, and TheMealDB API. Deploy the app online to meet the deployment requirement.
 
 TheMealDB's educational key `1` is included in the API URL; no separate recipe API key is needed. If your class has already used this API, get the instructor's approval before submitting, as the assignment requires.
 

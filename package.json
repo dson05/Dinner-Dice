@@ -6,10 +6,11 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --test"
   },
   "engines": {
-    "node": ">=20.17.0"
+    "node": ">=20.19.0"
   },
   "dependencies": {
     "dotenv": "^16.6.1",

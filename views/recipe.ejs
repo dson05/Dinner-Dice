@@ -10,23 +10,7 @@
 </p>
 <h2><%= meal.name %></h2>
 <p><%= meal.area %> | <%= meal.category %></p>
-<% if (saved) { %>
-  <p><a class="button secondary save-action" href="/saved">
-    <svg width="20" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-    </svg>
-    <span>Saved</span>
-  </a></p>
-<% } else { %>
-  <form action="/saved/<%= meal.mealId %>" method="post">
-    <button class="secondary save-action" type="submit">
-      <svg width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-      </svg>
-      <span>Save recipe</span>
-    </button>
-  </form>
-<% } %>
+<div class="result-actions"><%- include("partials/save-button", { meal, saved, query: "" }) %></div>
 <% if (meal.image) { %>
   <img class="recipe-image" src="<%= meal.image %>" alt="<%= meal.name %>">
 <% } %>
