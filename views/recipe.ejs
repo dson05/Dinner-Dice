@@ -1,5 +1,6 @@
 <%- include("partials/header", { title: meal.name }) %>
-<p>
+<div class="recipe-page">
+<p class="recipe-back">
   <% if (meal._id) { %>
     <a href="/saved">&larr; Back to saved recipes</a>
   <% } else if (query) { %>
@@ -8,26 +9,34 @@
     <a href="/">&larr; Back to recipe search</a>
   <% } %>
 </p>
-<h2><%= meal.name %></h2>
-<p><%= meal.area %> | <%= meal.category %></p>
-<div class="result-actions"><%- include("partials/save-button", { meal, saved, query: "" }) %></div>
-<% if (meal.image) { %>
-  <img class="recipe-image" src="<%= meal.image %>" alt="<%= meal.name %>">
-<% } %>
+<section class="recipe-overview" aria-labelledby="recipe-title">
+  <% if (meal.image) { %>
+    <img class="recipe-image" src="<%= meal.image %>" alt="<%= meal.name %>">
+  <% } %>
+  <div class="recipe-summary">
+    <h2 id="recipe-title"><%= meal.name %></h2>
+    <p class="recipe-meta"><%= [meal.area, meal.category].filter(Boolean).join(' · ') %></p>
+    <div class="result-actions"><%- include("partials/save-button", { meal, saved, query: "" }) %></div>
+  </div>
+</section>
 
-<h3 id="ingredients">Ingredients</h3>
-<ul>
-  <% meal.ingredients.forEach(ingredient => { %>
-    <li><%= ingredient %></li>
-  <% }); %>
-</ul>
-<h3 id="directions">Directions</h3>
-<ol class="directions">
-  <% (meal.instructions || "").split(/\r\n|\r|\n/).map(step => step.trim()).filter(Boolean).forEach(step => { %>
-    <li><%= step %></li>
-  <% }); %>
-</ol>
-<form action="/random" method="get">
-  <button class="secondary" type="submit">Find another random recipe</button>
-</form>
+<div class="recipe-content">
+  <section class="recipe-ingredients" aria-labelledby="ingredients">
+    <h3 id="ingredients">Ingredients</h3>
+    <ul class="ingredient-list">
+      <% meal.ingredients.forEach(ingredient => { %>
+        <li><%= ingredient %></li>
+      <% }); %>
+    </ul>
+  </section>
+  <section class="recipe-directions" aria-labelledby="directions">
+    <h3 id="directions">Directions</h3>
+    <ol class="directions">
+      <% (meal.instructions || "").split(/\r\n|\r|\n/).map(step => step.trim()).filter(Boolean).forEach(step => { %>
+        <li><%= step %></li>
+      <% }); %>
+    </ol>
+  </section>
+</div>
+</div>
 <%- include("partials/footer") %>
