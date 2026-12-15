@@ -1,186 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= page === "recipe" ? meal.name : page === "saved" ? "Saved recipes" : page === "error" ? "Oops" : "Find a recipe" %> | Dinner Dice</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <header>
-    <h1><a class="brand" href="/">
-      <span>Dinner Dice</span>
-      <img class="brand-logo" src="/dinner-dice-logo.png" alt="" width="52" height="52">
-    </a></h1>
-    <nav aria-label="Main navigation">
-      <a href="/" <%- currentPage === "find" ? 'aria-current="page"' : '' %>>Find recipes</a>
-      <a href="/saved" <%- currentPage === "saved" ? 'aria-current="page"' : '' %>>Saved recipes</a>
-    </nav>
-  </header>
-  <main>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      <% if (page === "recipe") { %>
+        <%= meal.name %>
+      <% } else if (page === "saved") { %>
+        Saved recipes
+      <% } else if (page === "error") { %>
+        Oops
+      <% } else { %>
+        Find a recipe
+      <% } %>
+      | Dinner Dice
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <h1>
+        <a class="brand" href="/">
+          <span>Dinner Dice</span>
+          <img class="brand-logo" src="/dinner-dice-logo.png" alt="" width="52" height="52">
+        </a>
+      </h1>
+      <nav aria-label="Main navigation">
+        <a href="/" <%- currentPage === "find" ? 'aria-current="page"' : '' %>>Find recipes</a>
+        <a href="/saved" <%- currentPage === "saved" ? 'aria-current="page"' : '' %>>Saved recipes</a>
+      </nav>
+    </header>
+    <main>
 
-<% if (page === "index") { %>
-<h2>Find something to cook</h2>
-<% if (message) { %>
-  <p class="message" role="status"><%= message %></p>
-<% } %>
-
-<section class="panel" aria-labelledby="search-heading">
-  <h3 id="search-heading">Have something in mind?</h3>
-  <form action="/" method="get" autocomplete="off">
-    <input id="query" name="q" type="search" autocomplete="off" aria-label="Search by recipe name" placeholder="e.g. chicken, pasta, pancakes" value="<%= query %>" maxlength="80" required>
-    <button type="submit">Search recipes</button>
-    <a class="button secondary" href="/random">Find a random recipe</a>
-  </form>
-</section>
-
-<% if (query) { %>
-  <section aria-labelledby="results-heading">
-    <h2 id="results-heading">Results for "<%= query %>"</h2>
-    <% if (!meals.length) { %>
-      <p>No matches. Try a shorter name, like "pasta", or use the random recipe button above.</p>
-    <% } %>
-    <% meals.forEach(meal => { %>
-      <article class="recipe-preview search-result">
-        <% if (meal.image) { %>
-          <img class="thumbnail" src="<%= meal.image %>" alt="" loading="lazy">
+      <% if (page === "index") { %>
+        <!-- Recipe search -->
+        <h2>Find something to cook</h2>
+        <% if (message) { %>
+          <p class="message" role="status"><%= message %></p>
         <% } %>
-        <div class="preview-info">
-          <h3><%= meal.name %></h3>
-          <p><%= [meal.area, meal.category].filter(Boolean).join(' · ') %></p>
-          <div class="result-actions">
-            <a class="button" href="/recipes/<%= meal.mealId %>?q=<%= encodeURIComponent(query) %>" aria-label="View recipe for <%= meal.name %>">View recipe</a>
-            <% const saved = savedMealIds.includes(meal.mealId); %>
-            <% if (saved) { %>
-              <a class="button secondary save-action" href="/saved" aria-label="View saved recipes">
-                <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-                </svg>
-                <span>Saved</span>
-              </a>
-            <% } else { %>
-              <form action="/saved/<%= meal.mealId %>" method="post">
-                <input type="hidden" name="q" value="<%= query %>">
-                <button class="secondary save-action" type="submit" aria-label="Save recipe for <%= meal.name %>">
-                  <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                    <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-                  </svg>
-                  <span>Save recipe</span>
-                </button>
-              </form>
+
+        <section class="panel" aria-labelledby="search-heading">
+          <h3 id="search-heading">Have something in mind?</h3>
+          <form action="/" method="get" autocomplete="off">
+            <input id="query" name="q" type="search" autocomplete="off" aria-label="Search by recipe name" placeholder="e.g. chicken, pasta, pancakes" value="<%= query %>" maxlength="80" required>
+            <button type="submit">Search recipes</button>
+            <a class="button secondary" href="/random">Find a random recipe</a>
+          </form>
+        </section>
+
+        <% if (query) { %>
+          <section aria-labelledby="results-heading">
+            <h2 id="results-heading">Results for "<%= query %>"</h2>
+            <% if (!meals.length) { %>
+              <p>No matches. Try a shorter name, like "pasta", or use the random recipe button above.</p>
             <% } %>
+            <% meals.forEach(meal => { %>
+              <article class="recipe-preview search-result">
+                <% if (meal.image) { %>
+                  <img class="thumbnail" src="<%= meal.image %>" alt="" loading="lazy">
+                <% } %>
+                <div class="preview-info">
+                  <h3><%= meal.name %></h3>
+                  <p><%= [meal.area, meal.category].filter(value => value).join(' · ') %></p>
+                  <div class="result-actions">
+                    <a class="button" href="/recipes/<%= meal.mealId %>?q=<%= encodeURIComponent(query) %>" aria-label="View recipe for <%= meal.name %>">View recipe</a>
+                    <% const saved = savedMealIds.includes(meal.mealId); %>
+                    <% if (saved) { %>
+                      <a class="button secondary save-action" href="/saved" aria-label="View saved recipes">
+                        <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+                        </svg>
+                        <span>Saved</span>
+                      </a>
+                    <% } else { %>
+                      <form action="/saved/<%= meal.mealId %>" method="post">
+                        <input type="hidden" name="q" value="<%= query %>">
+                        <button class="secondary save-action" type="submit" aria-label="Save recipe for <%= meal.name %>">
+                          <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+                          </svg>
+                          <span>Save recipe</span>
+                        </button>
+                      </form>
+                    <% } %>
+                  </div>
+                </div>
+              </article>
+            <% }); %>
+          </section>
+        <% } %>
+      <% } else if (page === "recipe") { %>
+        <!-- Recipe details -->
+        <div class="recipe-page">
+          <p class="recipe-back">
+            <% if (meal._id) { %>
+              <a href="/saved">&larr; Back to saved recipes</a>
+            <% } else if (query) { %>
+              <a href="/?q=<%= encodeURIComponent(query) %>#results-heading">&larr; Back to search results</a>
+            <% } else { %>
+              <a href="/">&larr; Back to recipe search</a>
+            <% } %>
+          </p>
+          <section class="recipe-overview" aria-labelledby="recipe-title">
+            <% if (meal.image) { %>
+              <img class="recipe-image" src="<%= meal.image %>" alt="<%= meal.name %>">
+            <% } %>
+            <div class="recipe-summary">
+              <h2 id="recipe-title"><%= meal.name %></h2>
+              <p class="recipe-meta"><%= [meal.area, meal.category].filter(value => value).join(' · ') %></p>
+              <div class="result-actions">
+                <% if (saved) { %>
+                  <a class="button secondary save-action" href="/saved" aria-label="View saved recipes">
+                    <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+                    </svg>
+                    <span>Saved</span>
+                  </a>
+                <% } else { %>
+                  <form action="/saved/<%= meal.mealId %>" method="post">
+                    <button class="secondary save-action" type="submit" aria-label="Save recipe for <%= meal.name %>">
+                      <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+                      </svg>
+                      <span>Save recipe</span>
+                    </button>
+                  </form>
+                <% } %>
+              </div>
+            </div>
+          </section>
+
+          <div class="recipe-content">
+            <section class="recipe-ingredients" aria-labelledby="ingredients">
+              <h3 id="ingredients">Ingredients</h3>
+              <ul class="ingredient-list">
+                <% meal.ingredients.forEach(ingredient => { %>
+                  <li><%= ingredient %></li>
+                <% }); %>
+              </ul>
+            </section>
+            <section class="recipe-directions" aria-labelledby="directions">
+              <h3 id="directions">Directions</h3>
+              <div class="directions"><%= meal.instructions || "" %></div>
+            </section>
           </div>
         </div>
-      </article>
-    <% }); %>
-  </section>
-<% } %>
-<% } else if (page === "recipe") { %>
-<div class="recipe-page">
-<p class="recipe-back">
-  <% if (meal._id) { %>
-    <a href="/saved">&larr; Back to saved recipes</a>
-  <% } else if (query) { %>
-    <a href="/?q=<%= encodeURIComponent(query) %>#results-heading">&larr; Back to search results</a>
-  <% } else { %>
-    <a href="/">&larr; Back to recipe search</a>
-  <% } %>
-</p>
-<section class="recipe-overview" aria-labelledby="recipe-title">
-  <% if (meal.image) { %>
-    <img class="recipe-image" src="<%= meal.image %>" alt="<%= meal.name %>">
-  <% } %>
-  <div class="recipe-summary">
-    <h2 id="recipe-title"><%= meal.name %></h2>
-    <p class="recipe-meta"><%= [meal.area, meal.category].filter(Boolean).join(' · ') %></p>
-    <div class="result-actions">
-      <% if (saved) { %>
-        <a class="button secondary save-action" href="/saved" aria-label="View saved recipes">
-          <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-          </svg>
-          <span>Saved</span>
-        </a>
-      <% } else { %>
-        <form action="/saved/<%= meal.mealId %>" method="post">
-          <button class="secondary save-action" type="submit" aria-label="Save recipe for <%= meal.name %>">
-            <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-            </svg>
-            <span>Save recipe</span>
-          </button>
-        </form>
+      <% } else if (page === "saved") { %>
+        <!-- Saved recipes -->
+        <div class="saved-heading">
+          <h2>Saved recipes</h2>
+          <div class="storage-info">
+            <button class="info-icon" type="button" aria-label="About saved recipe storage" aria-describedby="storage-note">i</button>
+            <p class="storage-note" id="storage-note" role="tooltip">This list belongs to this browser. Recipes are stored on the MongoDB server; clearing cookies starts a new list.</p>
+          </div>
+        </div>
+        <% if (message) { %>
+          <p class="message" role="status"><%= message %></p>
+        <% } %>
+        <% if (!recipes.length) { %>
+          <section class="panel">
+            <h3>No saved recipes yet</h3>
+            <p>Search for a recipe or get a random one. Open it and click "Save recipe" to add it here.</p>
+            <a class="button" href="/">Find a recipe</a>
+          </section>
+        <% } %>
+        <% recipes.forEach(recipe => { %>
+          <article class="recipe-preview search-result">
+            <% if (recipe.image) { %>
+              <img class="thumbnail" src="<%= recipe.image %>" alt="" loading="lazy">
+            <% } %>
+            <div class="preview-info">
+              <h3><%= recipe.name %></h3>
+              <p><%= [recipe.area, recipe.category].filter(value => value).join(' · ') %></p>
+              <div class="result-actions">
+                <a class="button" href="/saved/<%= recipe._id %>" aria-label="View saved recipe for <%= recipe.name %>">View recipe</a>
+                <form action="/saved/<%= recipe._id %>/delete" method="post">
+                  <button class="secondary save-action" type="submit" aria-label="Unsave recipe for <%= recipe.name %>">
+                    <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+                    </svg>
+                    <span>Saved</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      <% } else if (page === "error") { %>
+        <!-- Error message -->
+        <h2>Oops!</h2>
+        <p><%= message %></p>
+        <p><a href="/">Back to recipe search</a> | <a href="/saved">Saved recipes</a></p>
       <% } %>
-    </div>
-  </div>
-</section>
-
-<div class="recipe-content">
-  <section class="recipe-ingredients" aria-labelledby="ingredients">
-    <h3 id="ingredients">Ingredients</h3>
-    <ul class="ingredient-list">
-      <% meal.ingredients.forEach(ingredient => { %>
-        <li><%= ingredient %></li>
-      <% }); %>
-    </ul>
-  </section>
-  <section class="recipe-directions" aria-labelledby="directions">
-    <h3 id="directions">Directions</h3>
-    <div class="directions"><%= meal.instructions || "" %></div>
-  </section>
-</div>
-</div>
-<% } else if (page === "saved") { %>
-<div class="saved-heading">
-  <h2>Saved recipes</h2>
-  <div class="storage-info">
-    <button class="info-icon" type="button" aria-label="About saved recipe storage" aria-describedby="storage-note">i</button>
-    <p class="storage-note" id="storage-note" role="tooltip">This list belongs to this browser. Recipes are stored on the MongoDB server; clearing cookies starts a new list.</p>
-  </div>
-</div>
-<% if (message) { %>
-  <p class="message" role="status"><%= message %></p>
-<% } %>
-<% if (!recipes.length) { %>
-  <section class="panel">
-    <h3>No saved recipes yet</h3>
-    <p>Search for a recipe or get a random one. Open it and click "Save recipe" to add it here.</p>
-    <a class="button" href="/">Find a recipe</a>
-  </section>
-<% } %>
-<% recipes.forEach(recipe => { %>
-  <article class="recipe-preview search-result">
-    <% if (recipe.image) { %>
-      <img class="thumbnail" src="<%= recipe.image %>" alt="" loading="lazy">
-    <% } %>
-    <div class="preview-info">
-      <h3><%= recipe.name %></h3>
-      <p><%= [recipe.area, recipe.category].filter(Boolean).join(' · ') %></p>
-      <div class="result-actions">
-        <a class="button" href="/saved/<%= recipe._id %>" aria-label="View saved recipe for <%= recipe.name %>">View recipe</a>
-        <form action="/saved/<%= recipe._id %>/delete" method="post">
-          <button class="secondary save-action" type="submit" aria-label="Unsave recipe for <%= recipe.name %>">
-            <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-            </svg>
-            <span>Saved</span>
-          </button>
-        </form>
-      </div>
-    </div>
-  </article>
-<% }); %>
-<% } else if (page === "error") { %>
-<h2>Oops!</h2>
-<p><%= message %></p>
-<p><a href="/">Back to recipe search</a> | <a href="/saved">Saved recipes</a></p>
-<% } %>
-  </main>
-  <footer>
-    <p>Recipes from <a href="https://www.themealdb.com/">TheMealDB</a></p>
-  </footer>
-</body>
+    </main>
+    <footer>
+      <p>Recipes from <a href="https://www.themealdb.com/">TheMealDB</a></p>
+    </footer>
+  </body>
 </html>
