@@ -6,5 +6,3 @@
 - API — [TheMealDB](https://www.themealdb.com/api.php)
 - Contact — [djson721@terpmail.umd.edu](mailto:djson721@terpmail.umd.edu), [ejeong1@terpmail.umd.edu](mailto:ejeong1@terpmail.umd.edu)
 - Deployed app — [Dinner Dice](https://dinner-dice-zedz.onrender.com)
-
-The deployed link above is from the original project. Deploy this version separately or update the existing deployment to publish these changes.
