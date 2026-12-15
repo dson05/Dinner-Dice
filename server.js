@@ -6,16 +6,16 @@ const mongoose = require("mongoose");
 const path = require("path")
 const app = express();
 const portNumber = 3000;
-const router = express.Router()
+const router = express.Router();
 
 const recipes = require("./models/Recipe");
 //ejs
 app.set("view engine", "ejs");
-app.set("views", path.resolve(__dirname, "templates"))
+app.set("views", path.resolve(__dirname, "templates"));
 
 //mw
 app.use(express.urlencoded({ extended: false }));
-app.use(express.static("public"))
+app.use(express.static("public"));
 
 //router
 app.use("/", router);
