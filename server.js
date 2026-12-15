@@ -1,5 +1,8 @@
+"use strict";
+
 require("dotenv").config();
 const express = require("express");
+const cookieParser = require("cookie-parser");
 const mongoose = require("mongoose");
 const path = require("path");
 const { randomUUID } = require("node:crypto");
@@ -15,6 +18,7 @@ const recipeSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
+// Each browser can save a particular meal only once.
 recipeSchema.index({ deviceId: 1, mealId: 1 }, { unique: true });
 
 // Keep legacy shared recipes separate from browser-specific lists.
@@ -25,6 +29,7 @@ const apiUrl = "https://www.themealdb.com/api/json/v1/1/";
 async function getMeals(endpoint) {
   try {
     const response = await fetch(apiUrl + endpoint, {
+      // Stop waiting if the recipe service does not respond within ten seconds.
       signal: AbortSignal.timeout(10000)
     });
     if (!response.ok) throw new Error("API request failed");
@@ -60,6 +65,7 @@ const app = express();
 app.set("view engine", "ejs");
 app.set("views", __dirname);
 app.use(express.urlencoded({ extended: false, limit: "10kb" }));
+app.use(cookieParser());
 app.get("/dinner-dice-logo.png", (req, res) => {
   res.sendFile(path.join(__dirname, "dinner-dice-logo.png"));
 });
@@ -67,10 +73,9 @@ app.get("/style.css", (req, res) => {
   res.sendFile(path.join(__dirname, "style.css"));
 });
 app.use((req, res, next) => {
-  const cookie = (req.headers.cookie || "").split(";").map(value => value.trim())
-    .find(value => value.startsWith("dinner_dice_device="));
-  const deviceId = cookie ? cookie.slice("dinner_dice_device=".length) : "";
-  req.deviceId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(deviceId)
+  const deviceId = req.cookies.dinner_dice_device;
+  // A random ID connects this browser's cookie to its saved recipes.
+  req.deviceId = typeof deviceId === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(deviceId)
     ? deviceId : randomUUID();
   res.cookie("dinner_dice_device", req.deviceId, {
     httpOnly: true, sameSite: "lax", secure: req.secure,
@@ -94,7 +99,7 @@ router.get("/", async (req, res, next) => {
     if (query.length > 80) throw httpError(400, "Keep your search under 80 characters.");
     const meals = query ? await getMeals("search.php?s=" + encodeURIComponent(query)) : [];
     const savedRecipes = meals.length
-      ? await Recipe.find({ deviceId: req.deviceId, mealId: { $in: meals.map(meal => meal.mealId) } }).select("mealId").lean()
+      ? await Recipe.find({ deviceId: req.deviceId })
       : [];
     const message = req.query.message === "duplicate" ? "That recipe is already saved." : "";
     res.render("page", { page: "index", query, meals, savedMealIds: savedRecipes.map(recipe => recipe.mealId), message });
@@ -118,7 +123,7 @@ router.get("/recipes/:mealId", async (req, res, next) => {
     if (!/^\d{1,10}$/.test(req.params.mealId)) throw httpError(404, "Recipe not found.");
     const meals = await getMeals("lookup.php?i=" + req.params.mealId);
     if (!meals.length) throw httpError(404, "Recipe not found.");
-    const saved = await Recipe.exists({ deviceId: req.deviceId, mealId: req.params.mealId });
+    const saved = await Recipe.findOne({ deviceId: req.deviceId, mealId: req.params.mealId });
     const query = typeof req.query.q === "string" ? req.query.q.slice(0, 80) : "";
     res.render("page", { page: "recipe", meal: meals[0], saved, query });
   } catch (err) {
@@ -128,12 +133,13 @@ router.get("/recipes/:mealId", async (req, res, next) => {
 
 router.get("/saved", async (req, res, next) => {
   try {
-    const recipes = await Recipe.find({ deviceId: req.deviceId }).sort({ createdAt: -1 }).lean();
-    const messages = {
-      removed: "Recipe removed.",
-      duplicate: "That recipe is already saved."
-    };
-    const message = Object.hasOwn(messages, req.query.message) ? messages[req.query.message] : "";
+    const recipes = await Recipe.find({ deviceId: req.deviceId }).sort({ createdAt: -1 });
+    let message = "";
+    if (req.query.message === "removed") {
+      message = "Recipe removed.";
+    } else if (req.query.message === "duplicate") {
+      message = "That recipe is already saved.";
+    }
     res.render("page", { page: "saved", recipes, message });
   } catch (err) {
     next(err);
@@ -143,7 +149,7 @@ router.get("/saved", async (req, res, next) => {
 router.get("/saved/:id", async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) throw httpError(404, "Saved recipe not found.");
-    const meal = await Recipe.findOne({ _id: req.params.id, deviceId: req.deviceId }).lean();
+    const meal = await Recipe.findOne({ _id: req.params.id, deviceId: req.deviceId });
     if (!meal) throw httpError(404, "Saved recipe not found.");
     res.render("page", { page: "recipe", meal, saved: true, query: "" });
   } catch (err) {
@@ -155,7 +161,7 @@ router.post("/saved/:mealId", async (req, res, next) => {
   const query = typeof req.body?.q === "string" ? req.body.q.trim().slice(0, 80) : "";
   const destination = query ? "/?q=" + encodeURIComponent(query) + "&message=" : "/saved?message=";
   try {
-    if (!req.headers.cookie?.split(";").some(value => value.trim() === "dinner_dice_device=" + req.deviceId)) {
+    if (req.cookies.dinner_dice_device !== req.deviceId) {
       throw httpError(400, "Allow cookies in this browser, then try saving again.");
     }
     if (!/^\d{1,10}$/.test(req.params.mealId)) throw httpError(400, "Invalid recipe.");
@@ -173,8 +179,8 @@ router.post("/saved/:mealId", async (req, res, next) => {
 router.post("/saved/:id/delete", async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) throw httpError(404, "Saved recipe not found.");
-    const recipe = await Recipe.findOneAndDelete({ _id: req.params.id, deviceId: req.deviceId });
-    if (!recipe) throw httpError(404, "Saved recipe not found.");
+    const result = await Recipe.deleteOne({ _id: req.params.id, deviceId: req.deviceId });
+    if (!result.deletedCount) throw httpError(404, "Saved recipe not found.");
     res.redirect(303, "/saved?message=removed");
   } catch (err) {
     next(err);

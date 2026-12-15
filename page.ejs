@@ -54,34 +54,24 @@
           <div class="result-actions">
             <a class="button" href="/recipes/<%= meal.mealId %>?q=<%= encodeURIComponent(query) %>" aria-label="View recipe for <%= meal.name %>">View recipe</a>
             <% const saved = savedMealIds.includes(meal.mealId); %>
-<% if (saved && typeof savedId !== "undefined" && savedId) { %>
-  <form action="/saved/<%= savedId %>/delete" method="post">
-    <button class="secondary save-action" type="submit" aria-label="Unsave recipe for <%= meal.name %>">
-      <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-      </svg>
-      <span>Saved</span>
-    </button>
-  </form>
-<% } else if (saved) { %>
-  <a class="button secondary save-action" href="/saved" aria-label="View saved recipes">
-    <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-    </svg>
-    <span>Saved</span>
-  </a>
-<% } else { %>
-  <form action="/saved/<%= meal.mealId %>" method="post">
-    <% if (query) { %><input type="hidden" name="q" value="<%= query %>"><% } %>
-    <button class="secondary save-action" type="submit" aria-label="Save recipe for <%= meal.name %>">
-      <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-      </svg>
-      <span>Save recipe</span>
-    </button>
-  </form>
-<% } %>
-
+            <% if (saved) { %>
+              <a class="button secondary save-action" href="/saved" aria-label="View saved recipes">
+                <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+                </svg>
+                <span>Saved</span>
+              </a>
+            <% } else { %>
+              <form action="/saved/<%= meal.mealId %>" method="post">
+                <input type="hidden" name="q" value="<%= query %>">
+                <button class="secondary save-action" type="submit" aria-label="Save recipe for <%= meal.name %>">
+                  <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+                  </svg>
+                  <span>Save recipe</span>
+                </button>
+              </form>
+            <% } %>
           </div>
         </div>
       </article>
@@ -106,35 +96,25 @@
   <div class="recipe-summary">
     <h2 id="recipe-title"><%= meal.name %></h2>
     <p class="recipe-meta"><%= [meal.area, meal.category].filter(Boolean).join(' · ') %></p>
-    <div class="result-actions"><% { const query = ""; %>
-<% if (saved && typeof savedId !== "undefined" && savedId) { %>
-  <form action="/saved/<%= savedId %>/delete" method="post">
-    <button class="secondary save-action" type="submit" aria-label="Unsave recipe for <%= meal.name %>">
-      <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-      </svg>
-      <span>Saved</span>
-    </button>
-  </form>
-<% } else if (saved) { %>
-  <a class="button secondary save-action" href="/saved" aria-label="View saved recipes">
-    <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-    </svg>
-    <span>Saved</span>
-  </a>
-<% } else { %>
-  <form action="/saved/<%= meal.mealId %>" method="post">
-    <% if (query) { %><input type="hidden" name="q" value="<%= query %>"><% } %>
-    <button class="secondary save-action" type="submit" aria-label="Save recipe for <%= meal.name %>">
-      <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-      </svg>
-      <span>Save recipe</span>
-    </button>
-  </form>
-<% } %>
-<% } %></div>
+    <div class="result-actions">
+      <% if (saved) { %>
+        <a class="button secondary save-action" href="/saved" aria-label="View saved recipes">
+          <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+          </svg>
+          <span>Saved</span>
+        </a>
+      <% } else { %>
+        <form action="/saved/<%= meal.mealId %>" method="post">
+          <button class="secondary save-action" type="submit" aria-label="Save recipe for <%= meal.name %>">
+            <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+            </svg>
+            <span>Save recipe</span>
+          </button>
+        </form>
+      <% } %>
+    </div>
   </div>
 </section>
 
@@ -181,35 +161,14 @@
       <p><%= [recipe.area, recipe.category].filter(Boolean).join(' · ') %></p>
       <div class="result-actions">
         <a class="button" href="/saved/<%= recipe._id %>" aria-label="View saved recipe for <%= recipe.name %>">View recipe</a>
-        <% const meal = recipe, saved = true, savedId = recipe._id, query = ""; %>
-<% if (saved && typeof savedId !== "undefined" && savedId) { %>
-  <form action="/saved/<%= savedId %>/delete" method="post">
-    <button class="secondary save-action" type="submit" aria-label="Unsave recipe for <%= meal.name %>">
-      <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-      </svg>
-      <span>Saved</span>
-    </button>
-  </form>
-<% } else if (saved) { %>
-  <a class="button secondary save-action" href="/saved" aria-label="View saved recipes">
-    <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-    </svg>
-    <span>Saved</span>
-  </a>
-<% } else { %>
-  <form action="/saved/<%= meal.mealId %>" method="post">
-    <% if (query) { %><input type="hidden" name="q" value="<%= query %>"><% } %>
-    <button class="secondary save-action" type="submit" aria-label="Save recipe for <%= meal.name %>">
-      <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
-      </svg>
-      <span>Save recipe</span>
-    </button>
-  </form>
-<% } %>
-
+        <form action="/saved/<%= recipe._id %>/delete" method="post">
+          <button class="secondary save-action" type="submit" aria-label="Unsave recipe for <%= recipe.name %>">
+            <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z" />
+            </svg>
+            <span>Saved</span>
+          </button>
+        </form>
       </div>
     </div>
   </article>
