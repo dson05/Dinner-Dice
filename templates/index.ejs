@@ -1,0 +1,42 @@
+<%- include("header", { title: "Find recipes" }) %>
+   <h2>Find something to cook</h2>
+   <section class="panel">
+      <h3>Have something in mind?</h3>
+      <form action="/" method="get">
+         <input type="search" name="q" value="<%= query %>" placeholder="e.g. chicken, pasta" maxlength="80" required>
+         <button type="submit">Search recipes</button>
+         <a class="button" href="/random">Random Recipe</a>
+         <a class="button" href="/">Previously Searched Recipes</a>
+      </form>
+      <form action="/clear" method="post"
+         onsubmit="return confirm('Clear all previously viewed recipes?')">
+         <button type="submit">Clear Search</button>
+      </form>
+   </section>
+
+   <% if (query) { %>
+      <h2>Results for "<%= query %>"</h2>
+      <% if (meals.length === 0) { %>
+         <p>No recipes found. Try another search.</p>
+      <% } %>
+   <% } else { %>
+      <h2>Previously Searched Recipes</h2>
+      <% if (meals.length === 0) { %>
+         <p>No recipes have been searched yet.</p>
+      <% } %>
+   <% } %>
+
+   <% for (let meal of meals) { %>
+      <article class="recipe-card">
+         <% if (meal.image) { %>
+            <img class="thumbnail" src="<%= meal.image %>" alt="">
+         <% } %>
+
+         <div>
+            <h3><%= meal.name %></h3>
+            <p><%= meal.area %> <%= meal.category %></p>
+            <a class="button" href="/recipes/<%= meal.mealId %>">View recipe</a>
+      </div>
+   </article>
+<% } %>
+<%- include("footer") %>

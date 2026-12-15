@@ -1,0 +1,164 @@
+body {
+   background-color: #fffaf0;
+   color: #302b27;
+   font-family: "Nunito", Arial, sans-serif;
+   font-size: 16px;
+   margin: 25px;
+   padding: 0 30px;
+}
+
+header {
+   margin-bottom: 25px;
+}
+
+h1 {
+   color: #884122;
+   font-size: 36px;
+   margin-bottom: 10px;
+}
+
+h1 img {
+   vertical-align: middle;
+}
+
+h2 {
+   color: #884122;
+   font-size: 28px;
+}
+
+h3 {
+   font-size: 22px;
+}
+
+a {
+   color: #884122;
+}
+
+h1 a {
+   text-decoration: none;
+}
+
+nav {
+   border-bottom: 1px solid #d8c8b8;
+   padding: 10px 0;
+}
+
+nav a {
+   margin-right: 20px;
+   text-decoration: none;
+}
+
+main {
+   margin-bottom: 25px;
+}
+
+input, button {
+   font-family: inherit;
+   font-size: 16px;
+   padding: 8px;
+   margin: 5px 0;
+}
+
+input {
+   width: 260px;
+   max-width: 90%;
+}
+
+button, .button {
+   background-color: #884122;
+   color: white;
+   border: 1px solid #884122;
+   padding: 8px 12px;
+   cursor: pointer;
+}
+
+.button {
+   display: inline-block;
+   text-decoration: none;
+}
+
+button:hover, .button:hover {
+   background-color: #623019;
+   color: white;
+}
+
+.panel {
+   background-color: white;
+   border: 1px solid #d8c8b8;
+   padding: 16px;
+   margin: 20px 0;
+}
+
+.recipe-card {
+   background-color: white;
+   border: 1px solid #d8c8b8;
+   padding: 20px;
+   margin: 16px 0;
+   display: flex;
+   gap: 20px;
+}
+
+.thumbnail {
+   width: 112px;
+   height: 112px;
+}
+
+.recipe-summary {
+   display: flex;
+   align-items: center;
+   gap: 25px;
+   margin-bottom: 25px;
+}
+
+.recipe-image {
+   width: 240px;
+   height: 240px;
+}
+
+.ingredients, .directions {
+   border: 1px solid #d8c8b8;
+   padding: 20px;
+   margin: 20px 0;
+}
+
+.ingredients {
+   background-color: white;
+}
+
+.directions {
+   background-color: #fff3c4;
+}
+
+.directions p {
+   white-space: pre-wrap;
+   line-height: 1.6;
+}
+
+footer {
+   border-top: 1px solid #d8c8b8;
+   font-size: 14px;
+   margin-top: 30px;
+   padding-top: 10px;
+}
+
+@media (max-width: 600px) {
+   body {
+      margin: 15px;
+      padding: 0 5px;
+   }
+
+   .recipe-summary, .recipe-card {
+      display: block;
+   }
+
+   .recipe-image {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+   }
+
+   .thumbnail {
+      width: 80px;
+      height: 80px;
+   }
+}

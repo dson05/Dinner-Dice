@@ -1,13 +1,16 @@
 {
-  "name": "dinner-dice",
+  "name": "final",
+  "version": "1.0.0",
+  "description": "Search for recipes, discover a random meal, and save recipes in MongoDB for the current browser.",
+  "type": "commonjs",
+  "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+   "start": "node server.js"
   },
   "dependencies": {
-    "cookie-parser": "^1.4.7",
-    "dotenv": "^16.6.1",
-    "ejs": "^3.1.10",
-    "express": "^4.21.2",
-    "mongoose": "^9.13.4"
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.5"
   }
 }

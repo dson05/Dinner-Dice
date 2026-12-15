@@ -1,0 +1,24 @@
+<%- include("header", { title: meal.name }) %>
+      <p><a href="/">Back to recipe search</a></p>
+      <section class="recipe-summary">
+         <% if (meal.image) { %>
+            <img class="recipe-image" src="<%= meal.image %>" alt="<%= meal.name %>">
+         <% } %>
+         <div>
+            <h2><%= meal.name %></h2>
+            <p><%= meal.area %> <%= meal.category %></p>
+         </div>
+      </section>
+      <section class="ingredients">
+         <h3>Ingredients</h3>
+         <ul>
+            <% for (let ingredient of meal.ingredients) { %>
+               <li><%= ingredient %></li>
+            <% } %>
+         </ul>
+      </section>
+      <section class="directions">
+         <h3>Directions</h3>
+         <p><%= meal.instructions %></p>
+      </section>
+<%- include("footer") %>
