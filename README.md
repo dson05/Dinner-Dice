@@ -1,14 +1,3 @@
-# Dinner Dice
-
-Search for recipes, discover a random meal, and save recipes in MongoDB for the current browser.
-
-## Run locally
-
-1. Run `npm install` in this folder.
-2. Create a `.env` file with `MONGODB_URI` set to your MongoDB connection string. You can also set `PORT` to 3000.
-3. Run `npm start`.
-4. Open http://localhost:3000.
-
 ## Project information
 
 - Submitted by — Daniel Son (djson721)
