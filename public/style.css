@@ -114,11 +114,25 @@ button:hover, .button:hover {
    margin: 16px 0;
    display: flex;
    gap: 20px;
+   align-items: center;
+}
+
+.recipe-card h3 {
+   margin: 0 0 8px;
+}
+
+.recipe-card p {
+   margin: 0 0 12px;
+   width: fit-content;
+   padding: 3px 8px;
+   background-color: #fff3e6;
+   font-size: 14px;
 }
 
 .thumbnail {
    width: 112px;
    height: 112px;
+   object-fit: cover;
 }
 
 .recipe-summary {

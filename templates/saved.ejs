@@ -14,7 +14,7 @@
          <% } %>
          <div>
             <h3><%= meal.name %></h3>
-            <p><%= meal.area %> <%= meal.category %></p>
+            <p><%= [meal.area, meal.category].filter(Boolean).join(" · ") %></p>
             <a class="button" href="/recipes/<%= meal.mealId %>">View recipe</a>
          </div>
       </article>
