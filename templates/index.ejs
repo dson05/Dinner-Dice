@@ -3,7 +3,7 @@
    <section class="panel">
       <h3>Have something in mind?</h3>
       <form action="/" method="get">
-         <input type="search" name="q" value="<%= query %>" placeholder="e.g. chicken, pasta" maxlength="80" required>
+         <input type="search" name="q" value="<%= query %>" placeholder="e.g. chicken, pasta" maxlength="80" autocomplete="off" required>
          <button type="submit">Search recipes</button>
          <a class="button" href="/random">Random Recipe</a>
       </form>
