@@ -1,0 +1,24 @@
+<%- include("header", { title: "Viewed Recipes" }) %>
+<h2>Viewed Recipes</h2>
+<% if (viewed_recipes.length === 0) { %>
+   <p>No recipes have been viewed yet.</p>
+<% } else { %>
+   <form action="/clear" method="post"
+      onsubmit="return confirm('Clear viewed recipes?')">
+      <button type="submit">Clear Viewed Recipes</button>
+   </form>
+   <% for (let meal of viewed_recipes) { %>
+      <article class="recipe-card">
+         <% if (meal.image) { %>
+            <img class="thumbnail" src="<%= meal.image %>" alt="">
+         <% } %>
+         <div>
+            <h3><%= meal.name %></h3>
+            <p><%= meal.area %> <%= meal.category %></p>
+            <a class="button" href="/recipes/<%= meal.mealId %>">View recipe</a>
+         </div>
+      </article>
+   <% } %>
+<% } %>
+
+<%- include("footer") %>

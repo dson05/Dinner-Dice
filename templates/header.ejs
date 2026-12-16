@@ -13,7 +13,18 @@
          <a href="/">Dinner Dice <img src="/dinner-dice-logo.png" alt="" width="52" height="52"></a>
       </h1>
       <nav>
-         <h1><a href="/">Find recipes</a></h1>
+         <!--highlight the active tab-->
+         <% if (title === "Find recipes") { %>
+            <a href="/" class="active">Find recipes</a>
+         <% } else { %>
+            <a href="/">Find recipes</a>
+         <% } %>
+
+         <% if (title === "Viewed Recipes") { %>
+            <a href="/saved" class="active">Viewed Recipes</a>
+         <% } else { %>
+            <a href="/saved">Viewed Recipes</a>
+         <% } %>
       </nav>
    </header>
    <main>
