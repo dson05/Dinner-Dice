@@ -79,11 +79,7 @@ router.get("/", async (request, response) => {
          for (let meal of meals) {
             recipes_results.push(formatMeal(meal));
          }
-      } else {
-         // display recipes previously viewed
-         recipes_results = await recipes.find({});
       }
-
       response.render("index", {
          query: query,
          meals: recipes_results
@@ -161,10 +157,24 @@ router.get("/random", async (request, response) => {
 router.post("/clear", async (request, response) => {
    try {
       await recipes.deleteMany({});
-      response.redirect("/");
+      response.redirect("/saved");
    } catch (err) {
       console.error(err);
       response.status(500).send("Could not clear history.");
+   }
+});
+
+//saved/viewed page
+router.get("/saved", async(request, response) => {
+   try {
+      let viewed_recipes = await recipes.find({});
+
+      response.render("saved", {
+         viewed_recipes: viewed_recipes
+      });
+   } catch (err) {
+      console.error(err);
+      response.status(500).send("Could not load saved recipes.");
    }
 });
 
